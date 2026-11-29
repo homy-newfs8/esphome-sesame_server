@@ -507,7 +507,11 @@ SesameServerComponent::on_disconnect(const NimBLEAddress& addr, int reason) {
 	                             [&addr](const auto& trigger) { return trigger->get_address() == addr; });
 	    trig != std::cend(triggers)) {
 		(*trig)->update_connected(false);
+#if ESPHOME_VERSION_CODE >= VERSION_CODE(2026, 11, 0)
+		ESP_LOGI(TAG, "%s (%s) disconnected, reason=%d", addr.toString().c_str(), LOG_STR_ARG((*trig)->get_log_name()), reason);
+#else
 		ESP_LOGI(TAG, "%s (%s) disconnected, reason=%d", addr.toString().c_str(), (*trig)->get_name().c_str(), reason);
+#endif
 	} else {
 		ESP_LOGI(TAG, "%s (unlisted) disconnected, reason=%d", addr.toString().c_str(), reason);
 		unlisted_sessions.erase(std::remove(unlisted_sessions.begin(), unlisted_sessions.end(), addr), unlisted_sessions.end());
