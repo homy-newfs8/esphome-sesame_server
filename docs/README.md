@@ -13,6 +13,9 @@ t[SESAME Touch/PRO<br/>SESAME Face/PRO] -->|lock/unlock| server
 o[Open Sensor/2] -->|open/close| server
 r[CANDY HOUSE Remote/nano] -->|lock/unlock| server
 ```
+> [!NOTE]
+> ESPHome 2026.12.0以降はまだサポートしていません。
+
 >[!NOTE]
 > このコンポーネントをESPHome 2026.7.0～2026.7.2で使用するには、`esp32:`設定に`toolchain: platformio`を以下のように指定してください。
 > (ESPHome 2026.7.3でこの制約は修正されました)
